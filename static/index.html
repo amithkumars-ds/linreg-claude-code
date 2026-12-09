@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Price Prediction</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #17172f, #292653, #39316b);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #252543;
+        }
+
+        .container {
+            background: #fffdf9;
+            padding: 42px 36px;
+            border-radius: 22px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 410px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        h1 {
+            font-size: 27px;
+            font-weight: 700;
+            color: #292653;
+            margin: 0 0 10px;
+            letter-spacing: -0.7px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #85839b;
+            margin-bottom: 35px;
+        }
+
+        .input-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 11px;
+            text-align: left;
+            font-size: 14px;
+            font-weight: 600;
+            color: #494765;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 15px;
+            border: 1.5px solid #e6e3f0;
+            border-radius: 11px;
+            background: #f7f6fb;
+            color: #292653;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.25s ease;
+        }
+
+        input[type="number"]:focus {
+            border-color: #8065df;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(128, 101, 223, 0.12);
+        }
+
+        input[type="number"]::placeholder {
+            color: #aaa7bb;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            margin-bottom: 11px;
+        }
+
+        .form-group input {
+            padding: 15px;
+            border: 1.5px solid #e6e3f0;
+            border-radius: 11px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #7960db, #5543b5);
+            color: #ffffff;
+            border: none;
+            border-radius: 11px;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 7px 18px rgba(100, 77, 193, 0.25);
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #8c73ec, #6551c9);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(100, 77, 193, 0.35);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 18px;
+            border-radius: 12px;
+            background: #f0edff;
+            border: 1px solid #e2dcff;
+            font-size: 16px;
+            font-weight: 600;
+            color: #5543a5;
+            overflow-wrap: anywhere;
+        }
+
+        .result:empty {
+            display: none;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 34px 24px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>House Price Prediction</h1>
+        <p class="subtitle">Discover the estimated value of your property.</p>
+
+        <form id="predictionForm">
+            <div class="form-group">
+                <label for="area">Property Area (sq. ft.)</label>
+                <input
+                    type="number"
+                    id="area"
+                    name="area"
+                    min="100"
+                    placeholder="Enter area in square feet"
+                    required
+                >
+            </div>
+
+            <button type="submit">Predict House Price →</button>
+        </form>
+
+        <div class="result" id="result"></div>
+    </div>
+
+    <script>
+        document.getElementById('predictionForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const area = document.getElementById('area').value;
+
+            fetch('/predict', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    features: [parseFloat(area)]
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('result').innerText =
+                    'Predicted House Price: $' + data.prediction.toFixed(2);
+            })
+            .catch(error => {
+                document.getElementById('result').innerText =
+                    'Error: ' + error.message;
+            });
+        });
+    </script>
+</body>
+</html>
+

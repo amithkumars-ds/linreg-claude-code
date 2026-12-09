@@ -1,0 +1,17 @@
+{
+"name": "fastapi-vercel",
+"version": "1.0.0",
+"description": "FastAPI application deployed on Vercel",
+"scripts": {
+  "build": "uvicorn app:app --host 0.0.0.0 --port 8000"
+},
+"dependencies": {
+  "fastapi": "^0.70.1",
+  "joblib": "^1.1.0",
+  "uvicorn": "^0.16.1"
+},
+"devDependencies": {
+  "typescript": "^4.5.4",
+  "ts-node": "^10.4.0"
+}
+}

@@ -1,1 +1,9 @@
+# vercel
 .vercel
+
+# environment variables
+.env
+
+# local
+__pycache__/
+*.py[cod]
